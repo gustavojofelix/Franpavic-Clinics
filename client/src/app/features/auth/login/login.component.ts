@@ -155,15 +155,17 @@ interface DemoCredencial {
   styles: [`
     .login-page {
       display: flex; min-height: 100vh;
-      background: var(--surface-background);
+      background: #030816; /* Deep midnight blue */
 
       @media (max-width: 900px) { flex-direction: column; }
     }
 
     /* ── Lado Esquerdo ── */
     .login-visual {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 45%, #14b8a6 100%);
+      flex: 1.2; display: flex; align-items: center; justify-content: center;
+      background-image: url('/assets/images/ent-background.png');
+      background-size: cover;
+      background-position: center;
       position: relative; overflow: hidden; padding: 48px;
       min-height: 100vh;
 
@@ -172,7 +174,7 @@ interface DemoCredencial {
 
       &::before {
         content: ''; position: absolute; inset: 0;
-        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background: radial-gradient(circle at center, rgba(3, 8, 22, 0.4) 0%, rgba(1, 4, 12, 0.85) 100%);
       }
     }
 
@@ -184,13 +186,19 @@ interface DemoCredencial {
     .brand-logo {
       display: flex; align-items: center; gap: 14px;
       .brand-icon {
-        width: 52px; height: 52px; border-radius: 16px;
-        background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+        width: 52px; height: 52px; border-radius: 12px;
+        background: rgba(3, 8, 22, 0.6); backdrop-filter: blur(10px);
         display: flex; align-items: center; justify-content: center;
-        mat-icon { font-size: 28px; color: white; }
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        mat-icon { font-size: 28px; color: #FFD700; }
       }
-      h1 { font-size: 22px; font-weight: 700; color: white; margin: 0; }
-      p  { font-size: 13px; color: rgba(255,255,255,0.7); margin: 0; }
+      h1 { 
+        font-size: 24px; font-weight: 600; margin: 0;
+        background: linear-gradient(90deg, #D4AF37 0%, #FFF3B0 50%, #D4AF37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      p  { font-size: 13px; color: #E0F7FA; margin: 0; }
     }
 
     .visual-stats {
@@ -199,12 +207,12 @@ interface DemoCredencial {
     }
 
     .stat-card {
-      flex: 1; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+      flex: 1; background: rgba(3, 8, 22, 0.6); backdrop-filter: blur(10px);
       border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 10px;
-      border: 1px solid rgba(255,255,255,0.2);
-      mat-icon { color: rgba(255,255,255,0.8); font-size: 22px; }
-      .stat-num { font-size: 20px; font-weight: 700; color: white; display: block; }
-      .stat-lbl { font-size: 11px; color: rgba(255,255,255,0.6); display: block; }
+      border: 1px solid rgba(0, 191, 255, 0.2);
+      mat-icon { color: #00BFFF; font-size: 22px; }
+      .stat-num { font-size: 20px; font-weight: 700; color: #E0F7FA; display: block; }
+      .stat-lbl { font-size: 11px; color: rgba(224,247,250,0.7); display: block; }
     }
 
     .visual-illustration {
@@ -234,10 +242,11 @@ interface DemoCredencial {
 
     .floating-badge {
       position: absolute; display: flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.95); border-radius: 10px; padding: 8px 12px;
-      color: #1e293b; font-size: 12px; font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2); white-space: nowrap;
-      mat-icon { font-size: 16px; color: var(--color-success-600); }
+      background: rgba(3, 8, 22, 0.85); border-radius: 10px; padding: 8px 12px;
+      color: #E0F7FA; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(0, 191, 255, 0.3);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5); white-space: nowrap;
+      mat-icon { font-size: 16px; color: #00BFFF; }
 
       &.badge-1 { top: 10px; right: -20px; animation: float 3s ease-in-out infinite; }
       &.badge-2 { bottom: 10px; left: -20px; animation: float 3s ease-in-out 1.5s infinite; }
@@ -257,7 +266,8 @@ interface DemoCredencial {
     /* ── Lado Direito ── */
     .login-form-side {
       width: 480px; display: flex; align-items: center; justify-content: center;
-      padding: 48px 40px; background: var(--surface-card);
+      padding: 48px 40px; background: #030816; color: #E0F7FA;
+      border-left: 1px solid rgba(0, 191, 255, 0.15);
       @media (max-width: 900px) { width: 100%; padding: 32px 24px; }
     }
 
@@ -265,8 +275,8 @@ interface DemoCredencial {
 
     .form-header {
       margin-bottom: 32px;
-      h2 { font-size: 26px; font-weight: 700; color: var(--text-primary); margin: 0 0 6px; }
-      p  { font-size: 14px; color: var(--text-secondary); margin: 0; }
+      h2 { font-size: 26px; font-weight: 700; color: #E0F7FA; margin: 0 0 6px; }
+      p  { font-size: 14px; color: rgba(224,247,250,0.7); margin: 0; }
     }
 
     .login-form {
@@ -277,8 +287,8 @@ interface DemoCredencial {
     .form-options {
       display: flex; align-items: center; justify-content: space-between;
       margin: 4px 0;
-      .forgot-link { font-size: 13px; color: var(--color-primary-600); text-decoration: none;
-        &:hover { text-decoration: underline; } }
+      .forgot-link { font-size: 13px; color: #00BFFF; text-decoration: none;
+        &:hover { text-decoration: underline; color: #33CCFF; } }
     }
 
     .error-alert {
@@ -294,6 +304,16 @@ interface DemoCredencial {
       margin-top: 8px;
       display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%;
+      background: linear-gradient(135deg, #00BFFF 0%, #005A9C 100%) !important;
+      color: #fff !important;
+      border: none;
+      box-shadow: 0 4px 15px rgba(0, 191, 255, 0.4) !important;
+      transition: all 0.3s ease;
+
+      &:hover:not([disabled]) {
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.6) !important;
+        background: linear-gradient(135deg, #33CCFF 0%, #0077CC 100%) !important;
+      }
     }
 
     /* ── Demo Section ── */
@@ -301,8 +321,8 @@ interface DemoCredencial {
 
     .demo-divider {
       display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
-      &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
-      span { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; font-weight: 500; }
+      &::before, &::after { content: ''; flex: 1; height: 1px; background: rgba(0, 191, 255, 0.2); }
+      span { font-size: 11px; color: rgba(224,247,250,0.6); white-space: nowrap; font-weight: 500; }
     }
 
     .demo-grid {
@@ -312,22 +332,22 @@ interface DemoCredencial {
 
     .demo-card {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--border-color);
-      background: var(--surface-input); cursor: pointer; transition: var(--transition-fast);
-      font-size: 10px; font-weight: 600; color: var(--text-secondary);
-      mat-icon { font-size: 20px; }
+      padding: 10px 6px; border-radius: 10px; border: 1px solid rgba(0, 191, 255, 0.2);
+      background: rgba(3, 8, 22, 0.6); cursor: pointer; transition: all 0.2s ease;
+      font-size: 10px; font-weight: 600; color: rgba(224,247,250,0.8);
+      mat-icon { font-size: 20px; color: rgba(224,247,250,0.6); }
 
-      &:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+      &:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,191,255,0.2); }
 
-      &.demo-primary   { &:hover { border-color: var(--color-primary-400); background: var(--color-primary-50); color: var(--color-primary-700); mat-icon { color: var(--color-primary-600); } } }
-      &.demo-success   { &:hover { border-color: var(--color-success-400); background: var(--color-success-50); color: var(--color-success-700); mat-icon { color: var(--color-success-600); } } }
-      &.demo-warning   { &:hover { border-color: var(--color-warning-400); background: var(--color-warning-50); color: var(--color-warning-700); mat-icon { color: var(--color-warning-600); } } }
-      &.demo-secondary { &:hover { border-color: var(--color-secondary-400); background: var(--color-secondary-50); color: var(--color-secondary-700); mat-icon { color: var(--color-secondary-600); } } }
-      &.demo-danger    { &:hover { border-color: var(--color-danger-400); background: var(--color-danger-50); color: var(--color-danger-700); mat-icon { color: var(--color-danger-600); } } }
+      &.demo-primary   { &:hover { border-color: #00BFFF; background: rgba(0,191,255,0.1); color: #00BFFF; mat-icon { color: #00BFFF; } } }
+      &.demo-success   { &:hover { border-color: #14b8a6; background: rgba(20,184,166,0.1); color: #14b8a6; mat-icon { color: #14b8a6; } } }
+      &.demo-warning   { &:hover { border-color: #FFD700; background: rgba(255,215,0,0.1); color: #FFD700; mat-icon { color: #FFD700; } } }
+      &.demo-secondary { &:hover { border-color: #8b5cf6; background: rgba(139,92,246,0.1); color: #8b5cf6; mat-icon { color: #8b5cf6; } } }
+      &.demo-danger    { &:hover { border-color: #ef4444; background: rgba(239,68,68,0.1); color: #ef4444; mat-icon { color: #ef4444; } } }
     }
 
     .login-footer {
-      margin-top: 32px; font-size: 11px; color: var(--text-tertiary);
+      margin-top: 32px; font-size: 11px; color: rgba(224,247,250,0.5);
       text-align: center;
     }
   `],

@@ -22,7 +22,7 @@ import { Consulta } from '../../../core/models';
           <div class="hero-avatar">{{ iniciais() }}</div>
           <div class="hero-text">
             <h1>Olá, {{ primeiroNome() }}!</h1>
-            <p>Bem-vindo ao seu portal de saúde FranPavic</p>
+            <p>Bem-vindo ao seu portal de saúde Consultorio Medico Otos vida</p>
             <p class="text-sm mt-1">{{ hoje }}</p>
           </div>
         </div>

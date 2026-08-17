@@ -32,7 +32,7 @@ interface DemoCredencial {
           <div class="brand-logo">
             <div class="brand-icon"><mat-icon>local_hospital</mat-icon></div>
             <div class="brand-text">
-              <h1>FranPavic Clínicas</h1>
+              <h1>Consultorio Medico Otos vida</h1>
               <p>Sistema de Gestão Clínica</p>
             </div>
           </div>
@@ -146,7 +146,7 @@ interface DemoCredencial {
           </div>
 
           <p class="login-footer">
-            © 2025 FranPavic Clínicas — Maputo, Moçambique
+            © 2025 Consultorio Medico Otos vida — Maputo, Moçambique
           </p>
         </div>
       </div>

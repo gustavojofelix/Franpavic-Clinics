@@ -29,7 +29,7 @@ interface NavItem {
         </div>
         @if (!colapsada) {
           <div class="logo-text">
-            <span class="logo-title">FranPavic</span>
+            <span class="logo-title">Consultorio Medico Otos vida</span>
             <span class="logo-subtitle">Clínicas</span>
           </div>
         }
